@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Hospital Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Hospital Dashboard</h1>
+
+<div class="card">
+
+    <h2>Assigned Emergency Cases</h2>
+
+    <p>Only cases assigned to your demo hospital are displayed.</p>
+
+    <div id="caseList">
+
+        {% if cases %}
+
+        <div class="table-wrapper">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Emergency ID</th>
+                    <th>Patient</th>
+                    <th>Age</th>
+                    <th>Blood Group</th>
+                    <th>Injury</th>
+                    <th>Allergies</th>
+                    <th>Ambulance</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for case in cases %}
+
+                <tr>
+                    <td>{{ case.id }}</td>
+                    <td>{{ case.patient_name or "Unknown" }}</td>
+                    <td>{{ case.age if case.age is not none else "Unknown" }}</td>
+                    <td>{{ case.blood_group or "Unknown" }}</td>
+                    <td>{{ case.injury_description or "Not provided" }}</td>
+                    <td>{{ case.allergies or "Unknown" }}</td>
+                    <td>{{ case.ambulance_name or "Not assigned" }}</td>
+                    <td>{{ case.status }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+        </div>
+
+        {% else %}
+
+            <p>No cases assigned to this hospital yet.</p>
+
+        {% endif %}
+
+    </div>
+
+    <p id="refreshMessage"></p>
+
+</div>
+
+<script src="{{ url_for('static', filename='hospital.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Emergency Tracking{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2>Emergency Request #{{ emergency.id }}</h2>
+
+    <p><strong>Status:</strong>
+        <span id="status">{{ emergency.status }}</span>
+    </p>
+
+    <p><strong>Ambulance:</strong>
+        <span id="ambulance">
+            {{ emergency.ambulance_name or "Not assigned" }}
+        </span>
+    </p>
+
+    <p><strong>Hospital:</strong>
+        <span id="hospital">
+            {{ emergency.hospital_name or "Not assigned" }}
+        </span>
+    </p>
+
+    <div class="warning">
+        This map is a demonstration. It does not show a real ambulance.
+        If you need emergency assistance, call 112 in India.
+    </div>
+
+    <div id="trackingMap"
+         data-emergency-id="{{ emergency.id }}"
+         style="height: 450px; width: 100%;"></div>
+
+</div>
+
+<script src="{{ url_for('static', filename='tracking.js') }}"></script>
+
+{% endblock %}

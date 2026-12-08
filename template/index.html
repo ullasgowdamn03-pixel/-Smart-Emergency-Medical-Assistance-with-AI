@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Emergency SOS{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Emergency Assistance</h1>
+    <p>Submit your location to create a demonstration emergency request.</p>
+
+    <div class="warning">
+        For a real emergency in India, call <strong>112</strong> immediately.
+        Do not wait for this application.
+    </div>
+</section>
+
+<section class="card">
+
+    <h2>Emergency SOS</h2>
+
+    <button type="button" id="gpsButton" class="secondary">
+        📍 Get My Current Location
+    </button>
+
+    <form action="{{ url_for('sos') }}" method="POST">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Latitude</label>
+        <input type="number" step="any" name="latitude"
+               id="latitude" required>
+
+        <label>Longitude</label>
+        <input type="number" step="any" name="longitude"
+               id="longitude" required>
+
+        <h3>Optional Patient Information</h3>
+
+        <label>Patient Name</label>
+        <input type="text" name="patient_name">
+
+        <label>Age</label>
+        <input type="number" name="age" min="0" max="120">
+
+        <label>Blood Group</label>
+        <select name="blood_group">
+            <option value="">Unknown</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+        </select>
+
+        <label>Injury Description</label>
+        <textarea name="injury_description"
+                  placeholder="Describe the injury if known"></textarea>
+
+        <label>Allergies</label>
+        <textarea name="allergies"
+                  placeholder="Enter known allergies, or leave blank"></textarea>
+
+        <button type="submit" class="sos-button">
+            🚨 SUBMIT DEMO SOS
+        </button>
+
+    </form>
+
+    <div id="map"></div>
+
+</section>
+
+<script src="{{ url_for('static', filename='sos.js') }}"></script>
+
+{% endblock %}

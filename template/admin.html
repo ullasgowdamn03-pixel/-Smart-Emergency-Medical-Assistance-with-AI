@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Admin Dashboard</h1>
+
+<div class="card">
+
+    <h2>Emergency Requests</h2>
+
+    {% if emergencies %}
+
+    <div class="table-wrapper">
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Location</th>
+                <th>Ambulance</th>
+                <th>Hospital</th>
+                <th>Status</th>
+                <th>Update Status</th>
+                <th>Tracking</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for emergency in emergencies %}
+
+            <tr>
+                <td>{{ emergency.id }}</td>
+
+                <td>
+                    {{ "%.5f"|format(emergency.latitude) }},
+                    {{ "%.5f"|format(emergency.longitude) }}
+                </td>
+
+                <td>{{ emergency.ambulance_name or "Not assigned" }}</td>
+
+                <td>{{ emergency.hospital_name or "Not assigned" }}</td>
+
+                <td>{{ emergency.status }}</td>
+
+                <td>
+                    {% set allowed = transitions.get(emergency.status, []) %}
+
+                    {% if allowed %}
+
+                    <form method="POST"
+                          action="{{ url_for('update_status', emergency_id=emergency.id) }}">
+
+                        <input type="hidden" name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <select name="status">
+                            {% for status in allowed %}
+                                <option value="{{ status }}">{{ status }}</option>
+                            {% endfor %}
+                        </select>
+
+                        <button type="submit">Update</button>
+
+                    </form>
+
+                    {% else %}
+                        No further changes
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{{ url_for('tracking', emergency_id=emergency.id) }}">
+                        View
+                    </a>
+                </td>
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+    </table>
+    </div>
+
+    {% else %}
+        <p>No emergency requests available.</p>
+    {% endif %}
+
+</div>
+
+
+<div class="card">
+
+    <h2>Admin Activity Log</h2>
+
+    {% if audit_logs %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Admin</th>
+                <th>Emergency ID</th>
+                <th>Old Status</th>
+                <th>New Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for log in audit_logs %}
+            <tr>
+                <td>{{ log.username }}</td>
+                <td>{{ log.emergency_id }}</td>
+                <td>{{ log.old_status }}</td>
+                <td>{{ log.new_status }}</td>
+                <td>{{ log.changed_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+        <p>No activity recorded yet.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

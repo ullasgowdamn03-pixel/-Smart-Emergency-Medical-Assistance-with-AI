@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="card login-card">
+
+    <h2>Login</h2>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Demo Login Accounts</h3>
+
+    <p><strong>Admin:</strong> admin / Admin@12345</p>
+    <p><strong>Hospital 1:</strong> hospital1 / Hospital@123</p>
+    <p><strong>Hospital 2:</strong> hospital2 / Hospital@123</p>
+    <p><strong>Hospital 3:</strong> hospital3 / Hospital@123</p>
+
+    <p>These accounts are for local demonstration only.</p>
+
+</div>
+
+{% endblock %}
